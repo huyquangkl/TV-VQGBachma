@@ -1,0 +1,27 @@
+databases:
+  - name: tvvqgbachma-db
+    databaseName: tvvqgbachma
+    user: tvvqgbachma
+    plan: free
+    ipAllowList: []  # allow connections from Render services in same region
+
+services:
+  - type: web
+    name: TVVQGBachma
+    runtime: python
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: ThucvatBM
+      - key: ADMIN_PASSWORD
+        value: Bachma123
+      - key: DATABASE_URL
+        fromDatabase:
+          name: tvvqgbachma-db
+          property: connectionString
